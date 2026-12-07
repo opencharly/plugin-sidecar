@@ -26,8 +26,7 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // NewMeta advertises kind:sidecar + its self-contained CUE schema (via sdk.NewMeta →
 // BuildCapabilities).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.176.3207",
-		[]sdk.ProvidedCapability{{Class: "kind", Word: "sidecar", InputDef: "#SidecarInput"}},
+	return sdk.NewMeta([]sdk.ProvidedCapability{{Class: "kind", Word: "sidecar", InputDef: "#SidecarInput"}},
 		schemaFS)
 }
 
