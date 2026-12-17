@@ -3,11 +3,11 @@
 The `sidecar` plugin kind for OpenCharly — decode of the authored `sidecar:`
 entity.
 
-`plugin-sidecar` is a **kind provider** that dispatches via the
-`pb Invoke(OpLoad)` envelope: it decodes the authored `sidecar:` node into its
-core spec type and re-marshals it as canonical JSON. It serves itself in **both**
-placements (compiled-in or out-of-process) — kinds are pb-shape, so no kit
-contract is needed.
+`plugin-sidecar` serves the `sidecar` kind over the one Charly method table:
+`NewServer()` answers `describe` and the `resolve` row, decoding the authored
+`sidecar:` entity into `spec.Sidecar` (or a host de-type request into
+`spec.SidecarResolveReply`) and returning `#ResolveOutput{value, digest}`. It
+serves itself in **both** placements (compiled-in or out-of-process).
 
 ## What it provides
 
@@ -17,7 +17,7 @@ contract is needed.
 
 ## How to use it
 
-Compose the plugin candy where a box or deploy authors a `sidecar:` node:
+Compose the plugin candy in a box's `require:` list where a box or deploy authors a `sidecar:` node:
 
 ```yaml
 - '@github.com/opencharly/plugin-sidecar/candy/plugin-sidecar:<tag>'
@@ -25,9 +25,10 @@ Compose the plugin candy where a box or deploy authors a `sidecar:` node:
 
 ## Layout
 
-- `candy/plugin-sidecar/` — the plugin module: `plugin.go` (the kind provider +
-  `NewMeta()`), `resolve.go` (the entity decode), `schema/sidecar.cue`,
-  `params/cue_types_gen.go`, `cmd/serve/main.go`.
+- `candy/plugin-sidecar/` — the plugin module: `plugin.go` (`NewServer()` answering
+  `describe` and the `resolve` row, `NewMeta()`, `CLIMain`), `resolve.go` (the
+  sidecar de-type), `schema/sidecar.cue`, `params/cue_types_gen.go`,
+  `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy`).
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 

@@ -10,9 +10,9 @@ Canonical files:
 
 - `candy/plugin-sidecar/charly.yml` — the `plugin-sidecar:` candy entity
   (`plugin:` block, `plan:` check).
-- `candy/plugin-sidecar/plugin.go` — the kind provider (`Invoke(OpLoad)` +
-  `NewMeta()`).
-- `candy/plugin-sidecar/resolve.go` — the authored `sidecar:` entity decode.
+- `candy/plugin-sidecar/plugin.go` — the kind server (`NewServer()` answering
+  `describe` and the `resolve` row) with `NewMeta()`/`CLIMain`.
+- `candy/plugin-sidecar/resolve.go` — the sidecar de-type (`resolveSidecars`).
 - `candy/plugin-sidecar/schema/sidecar.cue` — the self-contained schema.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
@@ -20,8 +20,8 @@ Canonical files:
 ## Load these skills first (R0)
 
 - `/charly-internals:plugin` — the plugin authoring reference: the `plugin:`
-  block, the unified Provider model, the kind-decode seam, the per-plugin
-  CUE-schema contract, placement. Load before touching the provider or schema.
+  block, the kind role, the per-plugin CUE-schema contract, placement. Load
+  before touching the server or schema.
 - `/charly-automation:sidecar` — the sidecar-container model and pod networking
   this kind decodes.
 - `/charly-internals:git-workflow` — before any git/PR action.
